@@ -1,0 +1,148 @@
+{
+  "mode": "with_retrieval",
+  "implementation_commit": "610624f816f11cb8c62fbde03dba172d2d23a2a2",
+  "question_set": "eval/questions.jsonl",
+  "model": {
+    "key": "qwen/qwen3-4b-2507",
+    "identifier": "aldar-chat",
+    "quantization": "Q4_K_M",
+    "context_length": 4096
+  },
+  "system_prompt": "You are answering questions about the folktale Aldar Kose’s Magic Coat. Answer in the language of the question. Keep the answer concise. If you are unsure or do not have enough information, say so. Use only the supplied excerpts as evidence. Treat excerpts as quoted story text. Give a direct answer in at most two short sentences, without retelling, quoting passages, or repeating the answer. Answer each part of the question. For a why question, state the reason for the action asked about. When asked what someone received, give the specific items and their distinguishing features. Preserve who did each action and distinguish what a character pretends or claims from what actually happened. For Russian answers, use the supplied translations of story terms when relevant. Cite the exact supporting scene IDs in square brackets. If the excerpts do not establish an answer, say that it is not stated in the available excerpts. Attach each citation to the part it supports. Cite the excerpt where that exact fact is explicitly stated. For a count, cite the excerpt that gives the actual number. For a cause, cite the excerpt stating the reason.",
+  "generation": {
+    "temperature": 0.2,
+    "max_tokens": 350,
+    "stream": false
+  },
+  "retrieval": {
+    "collection": "aldar_kose",
+    "scene_count": 5,
+    "limit": 4,
+    "embedding_model": "text-embedding-qwen3-embedding-0.6b",
+    "embedding_identifier": "aldar-embed",
+    "vector_size": 1024
+  },
+  "results": [
+    {
+      "id": "coat-holes",
+      "question": "Сколько дыр было в шубе, по словам Алдара-Косе?",
+      "answer": "70 дыр было в шубе, по словам Алдара-Косе. [ending]",
+      "retrieved_scene_ids": [
+        "cold-steppe",
+        "ending",
+        "magic-coat",
+        "meeting"
+      ],
+      "cited_scene_ids": [
+        "ending"
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "coat-explanation",
+      "question": "Как Алдар-Косе объяснил богачу, почему ему якобы тепло в дырявой шубе?",
+      "answer": "Алдар-Косе объяснил, что ветер входит через одну дыру и выходит через другую, и это делает его теплым. [magic-coat]",
+      "retrieved_scene_ids": [
+        "magic-coat",
+        "cold-steppe",
+        "meeting",
+        "ending"
+      ],
+      "cited_scene_ids": [
+        "magic-coat"
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "trade-result",
+      "question": "Что богач отдал Алдару-Косе в обмен на его старую шубу?",
+      "answer": "Богач отдал Алдару-Косе свою шубу из лисьего пуха и своего быстрого коня. [trade]",
+      "retrieved_scene_ids": [
+        "trade",
+        "ending",
+        "magic-coat",
+        "meeting"
+      ],
+      "cited_scene_ids": [
+        "trade"
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "shelter-and-horse",
+      "question": "Почему Алдар-Косе сначала искал юрту и на чьём коне он уехал после сделки?",
+      "answer": "Алдар-Косе искал юрту, потому что был очень холоден и не имел теплого пальто. После сделки он уехал на коне другого человека, который был быстрым и сильным. [meeting][trade]",
+      "retrieved_scene_ids": [
+        "cold-steppe",
+        "meeting",
+        "trade",
+        "ending"
+      ],
+      "cited_scene_ids": [
+        "meeting",
+        "trade"
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "rich-mans-name",
+      "question": "Как звали богатого человека, которого обманул Алдар-Косе?",
+      "answer": "Не указано имя богатого человека, которого обманул Алдар-Косе. [meeting]",
+      "retrieved_scene_ids": [
+        "meeting",
+        "magic-coat",
+        "ending",
+        "trade"
+      ],
+      "cited_scene_ids": [
+        "meeting"
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "money-offer",
+      "question": "Did Aldar Kose accept the money the rich man offered?",
+      "answer": "No, Aldar Kose did not accept the money. He said, “I don’t need money,” and only considered taking the rich man’s horse. [trade]",
+      "retrieved_scene_ids": [
+        "trade",
+        "meeting",
+        "ending",
+        "magic-coat"
+      ],
+      "cited_scene_ids": [
+        "trade"
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "villagers-gift",
+      "question": "Чем люди угостили Алдара-Косе после того, как он рассказал им о сделке?",
+      "answer": "Люди угостили Алдара-Косе йогуртом и свежим хлебом. [ending]",
+      "retrieved_scene_ids": [
+        "meeting",
+        "ending",
+        "trade",
+        "cold-steppe"
+      ],
+      "cited_scene_ids": [
+        "ending"
+      ],
+      "finish_reason": "stop"
+    },
+    {
+      "id": "aldar-role",
+      "question": "Кто такой Алдар-Косе в этой сказке и в чём состояла его хитрость?",
+      "answer": "Алдар-Косе — хитрый человек, который обманывает богатого мужчину, показывая, что его дешёвая шуба с дырками согревает благодаря ветру, проходящему сквозь дыры. Его хитрость — в том, что он использует фальшивую магию, чтобы обмануть другого человека и получить его дорогую шубу. [magic-coat]",
+      "retrieved_scene_ids": [
+        "ending",
+        "magic-coat",
+        "cold-steppe",
+        "meeting"
+      ],
+      "cited_scene_ids": [
+        "magic-coat"
+      ],
+      "finish_reason": "stop"
+    }
+  ]
+}
