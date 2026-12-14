@@ -5,16 +5,16 @@ import httpx
 from dotenv import load_dotenv
 
 from .embeddings import EmbeddingClient
-from .store import SceneStore
+from .store import SEARCH_LIMIT, SceneStore
 
 
-def find_scenes(question: str) -> list[dict]:
+def find_scenes(question: str, limit: int = SEARCH_LIMIT) -> list[dict]:
     question = question.strip()
     if not question:
         raise ValueError("Введи вопрос по сказке.")
     with httpx.Client(timeout=120, trust_env=False) as http:
         vector = EmbeddingClient(http).embed([question])[0]
-        return SceneStore(http).search(vector)
+        return SceneStore(http).search(vector, limit)
 
 
 def main() -> None:

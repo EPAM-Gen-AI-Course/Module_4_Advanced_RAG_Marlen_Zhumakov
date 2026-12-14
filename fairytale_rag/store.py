@@ -42,9 +42,9 @@ class SceneStore:
             self.request("PUT", "", json={"vectors": {"size": len(vectors[0]), "distance": "Cosine"}})
         self.request("PUT", "/points", params={"wait": "true"}, json={"points": points})
 
-    def search(self, vector: list[float]) -> list[dict]:
+    def search(self, vector: list[float], limit: int = SEARCH_LIMIT) -> list[dict]:
         result = self.request(
             "POST", "/points/query",
-            json={"query": vector, "limit": SEARCH_LIMIT, "with_payload": True},
+            json={"query": vector, "limit": limit, "with_payload": True},
         )["result"]
         return [point["payload"] | {"score": point["score"]} for point in result["points"]]

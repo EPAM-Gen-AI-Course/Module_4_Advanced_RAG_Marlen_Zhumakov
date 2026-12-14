@@ -1,0 +1,2681 @@
+{
+ "label": "baseline",
+ "retrieval_sweep": {
+  "1": {
+   "CP": 0.18863688642831536,
+   "CR": 0.6666666666666666
+  },
+  "2": {
+   "CP": 0.118027109697669,
+   "CR": 0.8598484848484849
+  },
+  "3": {
+   "CP": 0.08927597423795683,
+   "CR": 0.9526515151515151
+  },
+  "4": {
+   "CP": 0.07230528073879666,
+   "CR": 1.0
+  },
+  "5": {
+   "CP": 0.05833135532874436,
+   "CR": 1.0
+  }
+ },
+ "per_run": [
+  {
+   "AC": 0.8433333333333333,
+   "AC_answerable": 0.8219696969696969,
+   "refusal_accuracy": 1.0,
+   "false_refusals": 3,
+   "CP": 0.07230528073879666,
+   "CR": 1.0,
+   "context_words": 623.0,
+   "latency_s": 0.585
+  },
+  {
+   "AC": 0.8433333333333333,
+   "AC_answerable": 0.8219696969696969,
+   "refusal_accuracy": 1.0,
+   "false_refusals": 3,
+   "CP": 0.07230528073879666,
+   "CR": 1.0,
+   "context_words": 623.0,
+   "latency_s": 0.555
+  },
+  {
+   "AC": 0.88,
+   "AC_answerable": 0.8636363636363636,
+   "refusal_accuracy": 1.0,
+   "false_refusals": 3,
+   "CP": 0.07230528073879666,
+   "CR": 1.0,
+   "context_words": 623.0,
+   "latency_s": 0.55
+  }
+ ],
+ "by_lang": {
+  "ru": [
+   {
+    "AC": 0.7866666666666667,
+    "AC_answerable": 0.7575757575757577,
+    "refusal_accuracy": 1.0,
+    "false_refusals": 1,
+    "CP": 0.07161402231290712,
+    "CR": 1.0,
+    "context_words": 639,
+    "latency_s": 0.69
+   },
+   {
+    "AC": 0.7866666666666667,
+    "AC_answerable": 0.7575757575757577,
+    "refusal_accuracy": 1.0,
+    "false_refusals": 1,
+    "CP": 0.07161402231290712,
+    "CR": 1.0,
+    "context_words": 639,
+    "latency_s": 0.63
+   },
+   {
+    "AC": 0.86,
+    "AC_answerable": 0.8409090909090909,
+    "refusal_accuracy": 1.0,
+    "false_refusals": 1,
+    "CP": 0.07161402231290712,
+    "CR": 1.0,
+    "context_words": 639,
+    "latency_s": 0.62
+   }
+  ],
+  "en": [
+   {
+    "AC": 0.9,
+    "AC_answerable": 0.8863636363636364,
+    "refusal_accuracy": 1.0,
+    "false_refusals": 2,
+    "CP": 0.0729965391646862,
+    "CR": 1.0,
+    "context_words": 623,
+    "latency_s": 0.48
+   },
+   {
+    "AC": 0.9,
+    "AC_answerable": 0.8863636363636364,
+    "refusal_accuracy": 1.0,
+    "false_refusals": 2,
+    "CP": 0.0729965391646862,
+    "CR": 1.0,
+    "context_words": 623,
+    "latency_s": 0.43
+   },
+   {
+    "AC": 0.9,
+    "AC_answerable": 0.8863636363636364,
+    "refusal_accuracy": 1.0,
+    "false_refusals": 2,
+    "CP": 0.0729965391646862,
+    "CR": 1.0,
+    "context_words": 623,
+    "latency_s": 0.39
+   }
+  ]
+ },
+ "runs": [
+  [
+   {
+    "id": "coat-holes-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "70 дыр было в шубе, по словам Алдара-Косе. [ending]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "ending:30-33",
+     "magic-coat:13-20",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.028169014084507043,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.91
+   },
+   {
+    "id": "coat-holes-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "70 holes. [ending]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "ending:30-33",
+     "magic-coat:13-20",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.028169014084507043,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.16
+   },
+   {
+    "id": "coat-explanation-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе объяснил, что ветер входит через одну дыру и выходит через другую, и это делает его теплее [magic-coat].",
+    "chunks": [
+     "magic-coat:13-20",
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.04538341158059468,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.84
+   },
+   {
+    "id": "coat-explanation-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose explained that the wind blows in through one hole and then blows out through another, keeping him warm. [magic-coat]",
+    "chunks": [
+     "magic-coat:13-20",
+     "meeting:10-12",
+     "ending:30-33",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.053604436229205174,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.62
+   },
+   {
+    "id": "trade-result-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Богач отдал Алдару-Косе свою шубу из лисьего пуха и своего быстрого коня. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "ending:30-33",
+     "magic-coat:13-20",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.066543438077634,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.71
+   },
+   {
+    "id": "trade-result-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The rich man gave Aldar Kose his fox fur coat and his swift horse. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.066543438077634,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.52
+   },
+   {
+    "id": "shelter-and-horse-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе искал юрту, потому что был очень холоден и не имел теплого пальто. После сделки он уехал на коне другого человека, который был быстрый и сильный (быстрый конь). [meeting][trade]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "trade:21-29",
+     "ending:30-33"
+    ],
+    "ac": 0.5,
+    "cp": 0.19101123595505617,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.99
+   },
+   {
+    "id": "shelter-and-horse-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose was looking for a yurt because it was warm and comfortable, and he was very cold with his cheap, hole-filled coat. After the trade, he rode away on the rich man's swift horse. [cold-steppe] [trade]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.19101123595505617,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.74
+   },
+   {
+    "id": "rich-mans-name-ru",
+    "lang": "ru",
+    "answerable": false,
+    "answer": "Не указано имя богатого человека, которого обманул Алдар-Косе. [meeting]",
+    "chunks": [
+     "meeting:10-12",
+     "magic-coat:13-20",
+     "ending:30-33",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 541,
+    "latency_s": 0.59
+   },
+   {
+    "id": "rich-mans-name-en",
+    "lang": "en",
+    "answerable": false,
+    "answer": "Not stated in the available excerpts.",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 541,
+    "latency_s": 0.24
+   },
+   {
+    "id": "money-offer-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Нет, Алдар-Косе не принял деньги, которые предложил богач. Он сказал: «Я не нуждаюсь в деньгах», и попросил только лошадь. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.04805914972273567,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.58
+   },
+   {
+    "id": "money-offer-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "No, Aldar Kose did not accept the money. He said, “I don’t need money,” and only considered taking the rich man’s horse. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.04805914972273567,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.47
+   },
+   {
+    "id": "villagers-gift-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Люди угостили Алдара-Косе йогуртом и свежим хлебом. [ending]",
+    "chunks": [
+     "meeting:10-12",
+     "ending:30-33",
+     "trade:21-29",
+     "cold-steppe:2-9"
+    ],
+    "ac": 1.0,
+    "cp": 0.08186195826645265,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.69
+   },
+   {
+    "id": "villagers-gift-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The people gave Aldar Kose yoghurt to drink and fresh bread to eat. [ending]",
+    "chunks": [
+     "ending:30-33",
+     "trade:21-29",
+     "meeting:10-12",
+     "cold-steppe:2-9"
+    ],
+    "ac": 1.0,
+    "cp": 0.08186195826645265,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.6
+   },
+   {
+    "id": "aldar-role-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе — хитрый человек, который обманывает богатого мужчину, показывая, что его дешёвая шуба с дырками согревает благодаря ветру, проходящему через дыры. Его хитрость — в том, что он утверждает, что ветер проходит через дыры в шубе и согревает его, хотя на самом деле он просто использует шубу как оправдание для обмана. [magic-coat]",
+    "chunks": [
+     "ending:30-33",
+     "magic-coat:13-20",
+     "cold-steppe:2-9",
+     "meeting:10-12"
+    ],
+    "ac": 0.6666666666666666,
+    "cp": 0.21752738654147105,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 1.58
+   },
+   {
+    "id": "aldar-role-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose is a cunning scoundrel who tricks a rich man by claiming his coat is magical due to having 70 holes, allowing the wind to blow in and out, keeping him warm. His trick is pretending that the holes in his coat make it warm, when in reality, the coat is just old and full of holes, and he uses the story to gain the rich man’s fox fur coat. [magic-coat]",
+    "chunks": [
+     "ending:30-33",
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.21752738654147105,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 1.3
+   },
+   {
+    "id": "pretend-behaviour-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе снял шапку и держал её, как лист, чтобы казалось, что ему жарко. [meeting]",
+    "chunks": [
+     "meeting:10-12",
+     "magic-coat:13-20",
+     "cold-steppe:2-9",
+     "ending:30-33"
+    ],
+    "ac": 0.5,
+    "cp": 0.13458528951486698,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.83
+   },
+   {
+    "id": "pretend-behaviour-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose took off his hat and fanned himself to look as if he were sitting under the summer sun. [meeting]",
+    "chunks": [
+     "meeting:10-12",
+     "trade:21-29",
+     "magic-coat:13-20",
+     "cold-steppe:2-9"
+    ],
+    "ac": 1.0,
+    "cp": 0.1412151067323481,
+    "cr": 1.0,
+    "context_words": 609,
+    "latency_s": 0.67
+   },
+   {
+    "id": "horse-slow-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Потому что конь был старым и худым и тоже дрожал [cold-steppe].",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.028169014084507043,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.53
+   },
+   {
+    "id": "horse-slow-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Because the horse was old and thin, and it was also shivering. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "trade:21-29",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.028892455858747994,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.43
+   },
+   {
+    "id": "rich-identify-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе понял, что встречный всадник богат, потому что у него была фox-шуба (лисья шуба), которая была дорогой и редкой. [meeting]",
+    "chunks": [
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20",
+     "cold-steppe:2-9"
+    ],
+    "ac": 0.0,
+    "cp": 0.04381846635367762,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.91
+   },
+   {
+    "id": "rich-identify-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose knew the approaching rider was rich because the rider was riding a strong and swift horse, which he recognized as a sign of wealth. [meeting]",
+    "chunks": [
+     "meeting:10-12",
+     "trade:21-29",
+     "ending:30-33",
+     "cold-steppe:2-9"
+    ],
+    "ac": 1.0,
+    "cp": 0.0449438202247191,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.66
+   },
+   {
+    "id": "rich-shivering-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Нет, богачу не было тепло в его лисьей шубе, потому что он всё ещё дрожал, хотя и носил шубу [meeting].",
+    "chunks": [
+     "magic-coat:13-20",
+     "meeting:10-12",
+     "cold-steppe:2-9",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.09852216748768473,
+    "cr": 1.0,
+    "context_words": 609,
+    "latency_s": 0.73
+   },
+   {
+    "id": "rich-shivering-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Not stated in the available excerpts.",
+    "chunks": [
+     "meeting:10-12",
+     "magic-coat:13-20",
+     "trade:21-29",
+     "cold-steppe:2-9"
+    ],
+    "ac": 0.0,
+    "cp": 0.09852216748768473,
+    "cr": 1.0,
+    "context_words": 609,
+    "latency_s": 0.39
+   },
+   {
+    "id": "rich-desire-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Богач решил непременно заполучить магический плащ после объяснения Алдара-Косе. [magic-coat]",
+    "chunks": [
+     "ending:30-33",
+     "magic-coat:13-20",
+     "trade:21-29",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.031423290203327174,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.64
+   },
+   {
+    "id": "rich-desire-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The rich man decided he must have the magic coat after Aldar Kose's explanation. [magic-coat]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.031423290203327174,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.42
+   },
+   {
+    "id": "aldar-desire-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "На самом деле хотел Алдар-Косе получить фуршн от богатого человека, чтобы использовать его в качестве волшебной шубы. Это подтверждается в [magic-coat], где он говорит: «Я должен иметь шубу богатого человека».",
+    "chunks": [
+     "cold-steppe:2-9",
+     "magic-coat:13-20",
+     "ending:30-33",
+     "meeting:10-12"
+    ],
+    "ac": 0.0,
+    "cp": 0.023474178403755867,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.97
+   },
+   {
+    "id": "aldar-desire-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose really wanted the rich man’s fox fur coat. [magic-coat]",
+    "chunks": [
+     "magic-coat:13-20",
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.023474178403755867,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.37
+   },
+   {
+    "id": "first-refusal-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе сказал: «Нет! Без моей шубы я буду очень холодно!» [trade]",
+    "chunks": [
+     "ending:30-33",
+     "magic-coat:13-20",
+     "trade:21-29",
+     "cold-steppe:2-9"
+    ],
+    "ac": 1.0,
+    "cp": 0.01687116564417178,
+    "cr": 1.0,
+    "context_words": 652,
+    "latency_s": 0.56
+   },
+   {
+    "id": "first-refusal-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose said, ‘No!’ when the rich man asked him to sell his coat. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "magic-coat:13-20",
+     "ending:30-33",
+     "meeting:10-12"
+    ],
+    "ac": 0.5,
+    "cp": 0.02033271719038817,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.57
+   },
+   {
+    "id": "winter-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Зима была очень холодной, холоднее чем в любую предыдущую зиму. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "magic-coat:13-20",
+     "meeting:10-12",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.56
+   },
+   {
+    "id": "winter-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The winter was extremely cold, colder than any winter before. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "magic-coat:13-20",
+     "meeting:10-12",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.26
+   },
+   {
+    "id": "aldar-coat-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "У Алдара-Косе в начале сказки была старая, дешёвая шуба, полная дыр. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "magic-coat:13-20",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.72
+   },
+   {
+    "id": "aldar-coat-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose had an old, cheap coat full of holes at the start of the story. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.48
+   },
+   {
+    "id": "horse-saying-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Не указано в доступных экстрактах, какую поговорку о плохом коне сказал себе Алдар-Косе.",
+    "chunks": [
+     "ending:30-33",
+     "cold-steppe:2-9",
+     "magic-coat:13-20",
+     "meeting:10-12"
+    ],
+    "ac": 0.0,
+    "cp": 0.02034428794992175,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.64
+   },
+   {
+    "id": "horse-saying-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Not stated in the available excerpts.",
+    "chunks": [
+     "ending:30-33",
+     "cold-steppe:2-9",
+     "trade:21-29",
+     "meeting:10-12"
+    ],
+    "ac": 0.0,
+    "cp": 0.02086677367576244,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.29
+   },
+   {
+    "id": "final-saying-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе сказал, что знаешь, насколько длинна дорога или хороша еда, только после того, как её прошли или съели. [ending]",
+    "chunks": [
+     "ending:30-33",
+     "cold-steppe:2-9",
+     "magic-coat:13-20",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.057902973395931145,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.62
+   },
+   {
+    "id": "final-saying-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose shared that one only knows if the road is long or short after finishing it, and if food is good or bad after eating it. [ending]",
+    "chunks": [
+     "ending:30-33",
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.057902973395931145,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.56
+   },
+   {
+    "id": "ride-towns-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе поехал из города в город на своём новом коне и новом пальто. [ending]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.08186195826645265,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.54
+   },
+   {
+    "id": "ride-towns-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose rode from town to town with his new prizes. [ending]",
+    "chunks": [
+     "meeting:10-12",
+     "cold-steppe:2-9",
+     "ending:30-33",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.08186195826645265,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.55
+   },
+   {
+    "id": "people-reaction-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Люди смеялись и благодарили Алдара-Косе, дав ему йогурт и свежее хлеб. [ending]",
+    "chunks": [
+     "ending:30-33",
+     "meeting:10-12",
+     "cold-steppe:2-9",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.72
+   },
+   {
+    "id": "people-reaction-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The people laughed and laughed, and they thanked Aldar Kose by giving him yoghurt to drink and fresh bread to eat. [ending]",
+    "chunks": [
+     "ending:30-33",
+     "meeting:10-12",
+     "cold-steppe:2-9",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.42
+   },
+   {
+    "id": "cold-symptoms-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Холод действовал на Алдара-Косе очень сильно: его руки и ноги болели, нос был синим, и он дрожал. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "magic-coat:13-20",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.056338028169014086,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.71
+   },
+   {
+    "id": "cold-symptoms-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The cold made Aldar Kose's hands and feet hurt, and his nose turned blue. He shivered repeatedly due to the extreme cold. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.056338028169014086,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.6
+   },
+   {
+    "id": "money-amount-ru",
+    "lang": "ru",
+    "answerable": false,
+    "answer": "Не указано в доступных экстрактах. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 541,
+    "latency_s": 0.29
+   },
+   {
+    "id": "money-amount-en",
+    "lang": "en",
+    "answerable": false,
+    "answer": "Not stated in the available excerpts.",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 541,
+    "latency_s": 0.17
+   },
+   {
+    "id": "aldar-home-ru",
+    "lang": "ru",
+    "answerable": false,
+    "answer": "Не указано в доступных выдержках.",
+    "chunks": [
+     "cold-steppe:2-9",
+     "ending:30-33",
+     "meeting:10-12",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 639,
+    "latency_s": 0.44
+   },
+   {
+    "id": "aldar-home-en",
+    "lang": "en",
+    "answerable": false,
+    "answer": "It is not stated in the available excerpts where Aldar Kose lived.",
+    "chunks": [
+     "cold-steppe:2-9",
+     "ending:30-33",
+     "meeting:10-12",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 639,
+    "latency_s": 0.25
+   },
+   {
+    "id": "horse-agreement-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Богач ответил, что даст коня, если Алдар Косе продаст ему свой плащ. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "ending:30-33",
+     "meeting:10-12",
+     "cold-steppe:2-9"
+    ],
+    "ac": 0.0,
+    "cp": 0.06420545746388442,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.67
+   },
+   {
+    "id": "horse-agreement-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The rich man agreed to give Aldar Kose his horse, saying \"Yes, yes, of course!\" [trade]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.07393715341959335,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.54
+   }
+  ],
+  [
+   {
+    "id": "coat-holes-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "70 дыр было в шубе, по словам Алдара-Косе. [ending]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "ending:30-33",
+     "magic-coat:13-20",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.028169014084507043,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.55
+   },
+   {
+    "id": "coat-holes-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "70 holes. [ending]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "ending:30-33",
+     "magic-coat:13-20",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.028169014084507043,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.18
+   },
+   {
+    "id": "coat-explanation-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе объяснил, что ветер входит через одну дыру и выходит через другую, и это делает его теплее [magic-coat].",
+    "chunks": [
+     "magic-coat:13-20",
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.04538341158059468,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.63
+   },
+   {
+    "id": "coat-explanation-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose explained that the wind blows in through one hole and then blows out through another, keeping him warm. [magic-coat]",
+    "chunks": [
+     "magic-coat:13-20",
+     "meeting:10-12",
+     "ending:30-33",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.053604436229205174,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.61
+   },
+   {
+    "id": "trade-result-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Богач отдал Алдару-Косе свою шубу из лисьего пуха и своего быстрого коня. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "ending:30-33",
+     "magic-coat:13-20",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.066543438077634,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.62
+   },
+   {
+    "id": "trade-result-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The rich man gave Aldar Kose his fox fur coat and his swift horse. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.066543438077634,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.37
+   },
+   {
+    "id": "shelter-and-horse-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе искал юрту, потому что был очень холоден и не имел теплого плаща. После сделки он уехал на коне другого человека, который был быстрый и сильный (быстрый конь). [meeting][trade]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "trade:21-29",
+     "ending:30-33"
+    ],
+    "ac": 0.5,
+    "cp": 0.19101123595505617,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.96
+   },
+   {
+    "id": "shelter-and-horse-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose was looking for a yurt because it was warm and comfortable, and he was very cold with his cheap, hole-filled coat. After the trade, he rode away on the rich man's swift horse. [cold-steppe][trade]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.19101123595505617,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.75
+   },
+   {
+    "id": "rich-mans-name-ru",
+    "lang": "ru",
+    "answerable": false,
+    "answer": "Не указано имя богатого человека, которого обманул Алдар-Косе. [meeting]",
+    "chunks": [
+     "meeting:10-12",
+     "magic-coat:13-20",
+     "ending:30-33",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 541,
+    "latency_s": 0.52
+   },
+   {
+    "id": "rich-mans-name-en",
+    "lang": "en",
+    "answerable": false,
+    "answer": "Not stated in the available excerpts.",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 541,
+    "latency_s": 0.27
+   },
+   {
+    "id": "money-offer-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Нет, Алдар-Косе не принял деньги, которые предложил богач. Он сказал: «Я не нуждаюсь в деньгах», и попросил только лошадь. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.04805914972273567,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.55
+   },
+   {
+    "id": "money-offer-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "No, Aldar Kose did not accept the money. He said, “I don’t need money,” and only considered taking the rich man’s horse. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.04805914972273567,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.44
+   },
+   {
+    "id": "villagers-gift-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Люди угостили Алдара-Косе йогуртом и свежим хлебом. [ending]",
+    "chunks": [
+     "meeting:10-12",
+     "ending:30-33",
+     "trade:21-29",
+     "cold-steppe:2-9"
+    ],
+    "ac": 1.0,
+    "cp": 0.08186195826645265,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.67
+   },
+   {
+    "id": "villagers-gift-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The people gave Aldar Kose yoghurt to drink and fresh bread to eat. [ending]",
+    "chunks": [
+     "ending:30-33",
+     "trade:21-29",
+     "meeting:10-12",
+     "cold-steppe:2-9"
+    ],
+    "ac": 1.0,
+    "cp": 0.08186195826645265,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.55
+   },
+   {
+    "id": "aldar-role-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе — хитрый человек, который обманывает богатого человека, показывая, что его дешёвая шуба с 70 отверстиями является магической, так как ветер входит через одно отверстие и выходит через другое, согревая его. Его хитрость — в том, что он использует фальшивую магию, чтобы обмануть и получить у другого человека шубу. [magic-coat]",
+    "chunks": [
+     "ending:30-33",
+     "magic-coat:13-20",
+     "cold-steppe:2-9",
+     "meeting:10-12"
+    ],
+    "ac": 0.6666666666666666,
+    "cp": 0.21752738654147105,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 1.48
+   },
+   {
+    "id": "aldar-role-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose is a cunning scoundrel who tricks a rich man by claiming his coat is magical due to having 70 holes, allowing wind to blow in and out while keeping him warm. His trick is pretending that the holes in his coat make it warm, when in reality, the coat is just old and full of holes, and he uses the story to gain the rich man’s fox fur coat. [magic-coat]",
+    "chunks": [
+     "ending:30-33",
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.21752738654147105,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 1.06
+   },
+   {
+    "id": "pretend-behaviour-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе снял шапку и размахивался как будто сидел под солнцем, чтобы казалось, что ему жарко. [meeting]",
+    "chunks": [
+     "meeting:10-12",
+     "magic-coat:13-20",
+     "cold-steppe:2-9",
+     "ending:30-33"
+    ],
+    "ac": 0.5,
+    "cp": 0.13458528951486698,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.77
+   },
+   {
+    "id": "pretend-behaviour-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose took off his hat and fanned himself to look as if he were sitting under the summer sun. [meeting]",
+    "chunks": [
+     "meeting:10-12",
+     "trade:21-29",
+     "magic-coat:13-20",
+     "cold-steppe:2-9"
+    ],
+    "ac": 1.0,
+    "cp": 0.1412151067323481,
+    "cr": 1.0,
+    "context_words": 609,
+    "latency_s": 0.67
+   },
+   {
+    "id": "horse-slow-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Потому что конь был старым и худым и тоже дрожал [cold-steppe].",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.028169014084507043,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.47
+   },
+   {
+    "id": "horse-slow-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Because the horse was old and thin, and it was also shivering. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "trade:21-29",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.028892455858747994,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.42
+   },
+   {
+    "id": "rich-identify-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе понял, что встречный всадник богат, потому что у него была фox-шуба (лисья шуба), которая была дорогой и редкой. [meeting]",
+    "chunks": [
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20",
+     "cold-steppe:2-9"
+    ],
+    "ac": 0.0,
+    "cp": 0.04381846635367762,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.91
+   },
+   {
+    "id": "rich-identify-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose knew the approaching rider was rich because the rider was riding a strong and swift horse, which he recognized as a sign of wealth. [meeting]",
+    "chunks": [
+     "meeting:10-12",
+     "trade:21-29",
+     "ending:30-33",
+     "cold-steppe:2-9"
+    ],
+    "ac": 1.0,
+    "cp": 0.0449438202247191,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.65
+   },
+   {
+    "id": "rich-shivering-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Нет, богачу не было тепло в его лисьей шубе, поскольку он продолжал дрожать, несмотря на наличие шубы [meeting].",
+    "chunks": [
+     "magic-coat:13-20",
+     "meeting:10-12",
+     "cold-steppe:2-9",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.09852216748768473,
+    "cr": 1.0,
+    "context_words": 609,
+    "latency_s": 0.73
+   },
+   {
+    "id": "rich-shivering-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Not stated in the available excerpts.",
+    "chunks": [
+     "meeting:10-12",
+     "magic-coat:13-20",
+     "trade:21-29",
+     "cold-steppe:2-9"
+    ],
+    "ac": 0.0,
+    "cp": 0.09852216748768473,
+    "cr": 1.0,
+    "context_words": 609,
+    "latency_s": 0.39
+   },
+   {
+    "id": "rich-desire-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Богач решил непременно заполучить магический плащ после объяснения Алдара-Косе. [magic-coat]",
+    "chunks": [
+     "ending:30-33",
+     "magic-coat:13-20",
+     "trade:21-29",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.031423290203327174,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.65
+   },
+   {
+    "id": "rich-desire-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The rich man decided he must have the magic coat after Aldar Kose's explanation. [magic-coat]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.031423290203327174,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.43
+   },
+   {
+    "id": "aldar-desire-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "На самом деле хотел Алдар-Косе получить фуршн от богатого человека, потому что он хотел использовать его шубу, чтобы обмануть других и получить выгоду. [magic-coat]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "magic-coat:13-20",
+     "ending:30-33",
+     "meeting:10-12"
+    ],
+    "ac": 0.0,
+    "cp": 0.023474178403755867,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.83
+   },
+   {
+    "id": "aldar-desire-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose really wanted the rich man’s fox fur coat. [magic-coat]",
+    "chunks": [
+     "magic-coat:13-20",
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.023474178403755867,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.44
+   },
+   {
+    "id": "first-refusal-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе сказал: «Нет! Без моей шубы я буду очень холодным!» [trade]",
+    "chunks": [
+     "ending:30-33",
+     "magic-coat:13-20",
+     "trade:21-29",
+     "cold-steppe:2-9"
+    ],
+    "ac": 1.0,
+    "cp": 0.01687116564417178,
+    "cr": 1.0,
+    "context_words": 652,
+    "latency_s": 0.58
+   },
+   {
+    "id": "first-refusal-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose said, ‘No!’ when the rich man asked him to sell his coat. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "magic-coat:13-20",
+     "ending:30-33",
+     "meeting:10-12"
+    ],
+    "ac": 0.5,
+    "cp": 0.02033271719038817,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.39
+   },
+   {
+    "id": "winter-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Зима была очень холодной, холоднее, чем в любом предыдущем зимнем периоде. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "magic-coat:13-20",
+     "meeting:10-12",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.55
+   },
+   {
+    "id": "winter-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The winter was extremely cold, colder than any winter before. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "magic-coat:13-20",
+     "meeting:10-12",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.26
+   },
+   {
+    "id": "aldar-coat-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "У Алдара-Косе в начале сказки была старая, дешёвая шуба, полная дыр. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "magic-coat:13-20",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.63
+   },
+   {
+    "id": "aldar-coat-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose had an old, cheap coat that was full of holes at the start of the story. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.48
+   },
+   {
+    "id": "horse-saying-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Не указано в доступных экстрактах, какую поговорку о плохом коне сказал себе Алдар-Косе.",
+    "chunks": [
+     "ending:30-33",
+     "cold-steppe:2-9",
+     "magic-coat:13-20",
+     "meeting:10-12"
+    ],
+    "ac": 0.0,
+    "cp": 0.02034428794992175,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.62
+   },
+   {
+    "id": "horse-saying-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Not stated in the available excerpts.",
+    "chunks": [
+     "ending:30-33",
+     "cold-steppe:2-9",
+     "trade:21-29",
+     "meeting:10-12"
+    ],
+    "ac": 0.0,
+    "cp": 0.02086677367576244,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.25
+   },
+   {
+    "id": "final-saying-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе сказал, что знаешь, насколько длинна дорога или хороша еда, только после того, как её прошли или съели. [ending]",
+    "chunks": [
+     "ending:30-33",
+     "cold-steppe:2-9",
+     "magic-coat:13-20",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.057902973395931145,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.63
+   },
+   {
+    "id": "final-saying-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose shared that one only knows if the road is long or short after completing it, and if food is good or bad after eating it. [ending]",
+    "chunks": [
+     "ending:30-33",
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.057902973395931145,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.57
+   },
+   {
+    "id": "ride-towns-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе поехал из города в город на своём новом коне и новом пуховике. [ending]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.08186195826645265,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.56
+   },
+   {
+    "id": "ride-towns-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose rode from town to town with his new prizes. [ending]",
+    "chunks": [
+     "meeting:10-12",
+     "cold-steppe:2-9",
+     "ending:30-33",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.08186195826645265,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.55
+   },
+   {
+    "id": "people-reaction-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Люди смеялись и благодарили Алдара-Косе, дав ему йогурт и свежее хлеб. [ending]",
+    "chunks": [
+     "ending:30-33",
+     "meeting:10-12",
+     "cold-steppe:2-9",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.73
+   },
+   {
+    "id": "people-reaction-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The people laughed and laughed, and they thanked Aldar Kose by giving him yoghurt to drink and fresh bread to eat. [ending]",
+    "chunks": [
+     "ending:30-33",
+     "meeting:10-12",
+     "cold-steppe:2-9",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.38
+   },
+   {
+    "id": "cold-symptoms-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Холод действовал на Алдара-Косе очень сильно: его руки и ноги болели, нос был синим, и он дрожал. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "magic-coat:13-20",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.056338028169014086,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.71
+   },
+   {
+    "id": "cold-symptoms-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The cold made Aldar Kose's hands and feet hurt, and his nose turned blue. He shivered repeatedly due to the extreme cold. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.056338028169014086,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.56
+   },
+   {
+    "id": "money-amount-ru",
+    "lang": "ru",
+    "answerable": false,
+    "answer": "Не указано в доступных выдержках.",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 541,
+    "latency_s": 0.26
+   },
+   {
+    "id": "money-amount-en",
+    "lang": "en",
+    "answerable": false,
+    "answer": "Not stated in the available excerpts.",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 541,
+    "latency_s": 0.16
+   },
+   {
+    "id": "aldar-home-ru",
+    "lang": "ru",
+    "answerable": false,
+    "answer": "Не указано в доступных экстрактах.",
+    "chunks": [
+     "cold-steppe:2-9",
+     "ending:30-33",
+     "meeting:10-12",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 639,
+    "latency_s": 0.44
+   },
+   {
+    "id": "aldar-home-en",
+    "lang": "en",
+    "answerable": false,
+    "answer": "It is not stated in the available excerpts where Aldar Kose lived.",
+    "chunks": [
+     "cold-steppe:2-9",
+     "ending:30-33",
+     "meeting:10-12",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 639,
+    "latency_s": 0.23
+   },
+   {
+    "id": "horse-agreement-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Богач ответил, что даст коня, если Алдар Косе отдаст ему свой плащ. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "ending:30-33",
+     "meeting:10-12",
+     "cold-steppe:2-9"
+    ],
+    "ac": 0.0,
+    "cp": 0.06420545746388442,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.61
+   },
+   {
+    "id": "horse-agreement-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The rich man agreed and said, “Yes, yes, of course!” [trade]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.07393715341959335,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.35
+   }
+  ],
+  [
+   {
+    "id": "coat-holes-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "70 дыр было в шубе, по словам Алдара-Косе. [ending]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "ending:30-33",
+     "magic-coat:13-20",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.028169014084507043,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.51
+   },
+   {
+    "id": "coat-holes-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "70 holes. [ending]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "ending:30-33",
+     "magic-coat:13-20",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.028169014084507043,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.15
+   },
+   {
+    "id": "coat-explanation-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе объяснил, что ветер входит через одну дыру и выходит через другую, и это делает его теплее [magic-coat].",
+    "chunks": [
+     "magic-coat:13-20",
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.04538341158059468,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.63
+   },
+   {
+    "id": "coat-explanation-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose explained that the wind blows in through one hole and then blows out through another, keeping him warm. [magic-coat]",
+    "chunks": [
+     "magic-coat:13-20",
+     "meeting:10-12",
+     "ending:30-33",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.053604436229205174,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.59
+   },
+   {
+    "id": "trade-result-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Богач отдал Алдару-Косе свою шубу из лисьей шубы и своего быстрого коня. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "ending:30-33",
+     "magic-coat:13-20",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.066543438077634,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.63
+   },
+   {
+    "id": "trade-result-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The rich man gave Aldar Kose his fox fur coat and his swift horse. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.066543438077634,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.35
+   },
+   {
+    "id": "shelter-and-horse-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе искал юрту, потому что был очень холоден и не имел теплой шубы, и он уехал на коне, который дал ему богатый человек, то есть на быстром коне. [meeting] [trade]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "trade:21-29",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.19101123595505617,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.88
+   },
+   {
+    "id": "shelter-and-horse-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose was looking for a yurt because it was warm and comfortable, and he was very cold with his cheap, hole-filled coat. After the trade, he rode away on the rich man's swift horse. [cold-steppe] [trade]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.19101123595505617,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.76
+   },
+   {
+    "id": "rich-mans-name-ru",
+    "lang": "ru",
+    "answerable": false,
+    "answer": "Не указано имя богатого человека, которого обманул Алдар-Косе.",
+    "chunks": [
+     "meeting:10-12",
+     "magic-coat:13-20",
+     "ending:30-33",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 541,
+    "latency_s": 0.5
+   },
+   {
+    "id": "rich-mans-name-en",
+    "lang": "en",
+    "answerable": false,
+    "answer": "The name of the rich man is not stated in the available excerpts.",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 541,
+    "latency_s": 0.3
+   },
+   {
+    "id": "money-offer-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Нет, Алдар-Косе не принял деньги, которые предложил богач. Он сказал: «Я не нуждаюсь в деньгах», и попросил только лошадь. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.04805914972273567,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.56
+   },
+   {
+    "id": "money-offer-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "No, Aldar Kose did not accept the money. He said, “I don’t need money,” and only considered taking the rich man’s horse. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.04805914972273567,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.43
+   },
+   {
+    "id": "villagers-gift-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Люди угостили Алдара-Косе йогуртом и свежим хлебом. [ending]",
+    "chunks": [
+     "meeting:10-12",
+     "ending:30-33",
+     "trade:21-29",
+     "cold-steppe:2-9"
+    ],
+    "ac": 1.0,
+    "cp": 0.08186195826645265,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.66
+   },
+   {
+    "id": "villagers-gift-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The people gave Aldar Kose yoghurt to drink and fresh bread to eat. [ending]",
+    "chunks": [
+     "ending:30-33",
+     "trade:21-29",
+     "meeting:10-12",
+     "cold-steppe:2-9"
+    ],
+    "ac": 1.0,
+    "cp": 0.08186195826645265,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.56
+   },
+   {
+    "id": "aldar-role-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе — хитрый человек, который обманывает богатого мужика, утверждая, что его магический плащ с 70 отверстиями согревает, потому что ветер входит через одно отверстие и выходит через другое. Его хитрость — в том, что он использует плащ с отверстиями, чтобы казаться теплым, хотя на самом деле он холоден, и тем самым обманывает другого человека. [magic-coat]",
+    "chunks": [
+     "ending:30-33",
+     "magic-coat:13-20",
+     "cold-steppe:2-9",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.21752738654147105,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 1.58
+   },
+   {
+    "id": "aldar-role-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose is a cunning scoundrel who tricks a rich man by claiming his coat is magical due to having 70 holes, allowing wind to blow in and out while keeping him warm. His trick is to pretend his hole-filled coat is warm and magical, convincing the rich man to give it to him in exchange for his fox fur coat. [magic-coat]",
+    "chunks": [
+     "ending:30-33",
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.21752738654147105,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.94
+   },
+   {
+    "id": "pretend-behaviour-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе снял шапку и развевался, чтобы казалось, что ему жарко. [meeting]",
+    "chunks": [
+     "meeting:10-12",
+     "magic-coat:13-20",
+     "cold-steppe:2-9",
+     "ending:30-33"
+    ],
+    "ac": 0.5,
+    "cp": 0.13458528951486698,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.62
+   },
+   {
+    "id": "pretend-behaviour-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose took off his hat and fanned himself to look as if he were sitting under the summer sun. [meeting]",
+    "chunks": [
+     "meeting:10-12",
+     "trade:21-29",
+     "magic-coat:13-20",
+     "cold-steppe:2-9"
+    ],
+    "ac": 1.0,
+    "cp": 0.1412151067323481,
+    "cr": 1.0,
+    "context_words": 609,
+    "latency_s": 0.64
+   },
+   {
+    "id": "horse-slow-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Потому что конь был старым и худым и тоже дрожал [cold-steppe].",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.028169014084507043,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.46
+   },
+   {
+    "id": "horse-slow-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Because the horse was old and thin, and it was also shivering. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "trade:21-29",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.028892455858747994,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.41
+   },
+   {
+    "id": "rich-identify-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе понял, что встречный всадник богат, потому что у него была фox-шуба (лисья шуба), которая была дорогой и редкой. [meeting]",
+    "chunks": [
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20",
+     "cold-steppe:2-9"
+    ],
+    "ac": 0.0,
+    "cp": 0.04381846635367762,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.89
+   },
+   {
+    "id": "rich-identify-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose knew the approaching rider was rich because the rider was riding a strong and swift horse, which he recognized as a sign of wealth. [meeting]",
+    "chunks": [
+     "meeting:10-12",
+     "trade:21-29",
+     "ending:30-33",
+     "cold-steppe:2-9"
+    ],
+    "ac": 1.0,
+    "cp": 0.0449438202247191,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.64
+   },
+   {
+    "id": "rich-shivering-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Нет, богачу было холодно в его лисьей шубе, потому что он всё ещё дрожал, когда приближался к Aldar Kose. [meeting]",
+    "chunks": [
+     "magic-coat:13-20",
+     "meeting:10-12",
+     "cold-steppe:2-9",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.09852216748768473,
+    "cr": 1.0,
+    "context_words": 609,
+    "latency_s": 0.73
+   },
+   {
+    "id": "rich-shivering-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Not stated in the available excerpts.",
+    "chunks": [
+     "meeting:10-12",
+     "magic-coat:13-20",
+     "trade:21-29",
+     "cold-steppe:2-9"
+    ],
+    "ac": 0.0,
+    "cp": 0.09852216748768473,
+    "cr": 1.0,
+    "context_words": 609,
+    "latency_s": 0.39
+   },
+   {
+    "id": "rich-desire-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Богач решил непременно заполучить магический плащ после объяснения Алдара-Косе. [magic-coat]",
+    "chunks": [
+     "ending:30-33",
+     "magic-coat:13-20",
+     "trade:21-29",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.031423290203327174,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.62
+   },
+   {
+    "id": "rich-desire-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The rich man decided he must have the magic coat after Aldar Kose's explanation. [magic-coat]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.031423290203327174,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.38
+   },
+   {
+    "id": "aldar-desire-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "На самом деле хотел Алдар-Косе получить фуршн от богатого человека, чтобы использовать его в качестве волшебной шубы. Это подтверждается в [magic-coat], где он говорит: «Я должен иметь шубу из лисьей шубы этого богатого человека».",
+    "chunks": [
+     "cold-steppe:2-9",
+     "magic-coat:13-20",
+     "ending:30-33",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.023474178403755867,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 1.04
+   },
+   {
+    "id": "aldar-desire-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose really wanted the rich man’s fox fur coat. [magic-coat]",
+    "chunks": [
+     "magic-coat:13-20",
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.023474178403755867,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.35
+   },
+   {
+    "id": "first-refusal-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе сказал: «Нет! Без моей шубы я буду очень холодно!» [trade]",
+    "chunks": [
+     "ending:30-33",
+     "magic-coat:13-20",
+     "trade:21-29",
+     "cold-steppe:2-9"
+    ],
+    "ac": 1.0,
+    "cp": 0.01687116564417178,
+    "cr": 1.0,
+    "context_words": 652,
+    "latency_s": 0.55
+   },
+   {
+    "id": "first-refusal-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose said, ‘No!’ when the rich man asked him to sell his coat. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "magic-coat:13-20",
+     "ending:30-33",
+     "meeting:10-12"
+    ],
+    "ac": 0.5,
+    "cp": 0.02033271719038817,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.39
+   },
+   {
+    "id": "winter-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Зима была очень холодной, холоднее любой зимы до того времени. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "magic-coat:13-20",
+     "meeting:10-12",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.49
+   },
+   {
+    "id": "winter-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The winter was extremely cold, colder than any winter before. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "magic-coat:13-20",
+     "meeting:10-12",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.24
+   },
+   {
+    "id": "aldar-coat-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "У Алдара-Косе в начале сказки была старая, дешёвая шуба, полная дыр. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "magic-coat:13-20",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.66
+   },
+   {
+    "id": "aldar-coat-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose had an old, cheap coat that was full of holes at the start of the story. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.51
+   },
+   {
+    "id": "horse-saying-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Не указано в доступных эпизодах.",
+    "chunks": [
+     "ending:30-33",
+     "cold-steppe:2-9",
+     "magic-coat:13-20",
+     "meeting:10-12"
+    ],
+    "ac": 0.0,
+    "cp": 0.02034428794992175,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.4
+   },
+   {
+    "id": "horse-saying-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Not stated in the available excerpts.",
+    "chunks": [
+     "ending:30-33",
+     "cold-steppe:2-9",
+     "trade:21-29",
+     "meeting:10-12"
+    ],
+    "ac": 0.0,
+    "cp": 0.02086677367576244,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.24
+   },
+   {
+    "id": "final-saying-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе сказал, что знаешь, сколько длинна дорога и какова пища, только после того, как её прошли и съели. [ending]",
+    "chunks": [
+     "ending:30-33",
+     "cold-steppe:2-9",
+     "magic-coat:13-20",
+     "meeting:10-12"
+    ],
+    "ac": 1.0,
+    "cp": 0.057902973395931145,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.61
+   },
+   {
+    "id": "final-saying-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose shared that one only knows if the road is long or short after completing it, and if food is good or bad after eating it. [ending]",
+    "chunks": [
+     "ending:30-33",
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.057902973395931145,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.56
+   },
+   {
+    "id": "ride-towns-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Алдар-Косе поехал из города в город на своём новом коне и новом пальто. [ending]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.08186195826645265,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.5
+   },
+   {
+    "id": "ride-towns-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "Aldar Kose rode from town to town with his new prizes. [ending]",
+    "chunks": [
+     "meeting:10-12",
+     "cold-steppe:2-9",
+     "ending:30-33",
+     "trade:21-29"
+    ],
+    "ac": 1.0,
+    "cp": 0.08186195826645265,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.55
+   },
+   {
+    "id": "people-reaction-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Люди смеялись и поблагодарили Алдара-Косе, даря ему йогурт и свежее хлеб. [ending]",
+    "chunks": [
+     "ending:30-33",
+     "meeting:10-12",
+     "cold-steppe:2-9",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.8
+   },
+   {
+    "id": "people-reaction-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The people laughed and laughed, and they thanked Aldar Kose by giving him yoghurt to drink and fresh bread to eat. [ending]",
+    "chunks": [
+     "ending:30-33",
+     "meeting:10-12",
+     "cold-steppe:2-9",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.07981220657276995,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.37
+   },
+   {
+    "id": "cold-symptoms-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Холод действовал на Алдара-Косе очень сильно: его руки и ноги болели, нос был синеватым, и он дрожал. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "magic-coat:13-20",
+     "ending:30-33"
+    ],
+    "ac": 1.0,
+    "cp": 0.056338028169014086,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.76
+   },
+   {
+    "id": "cold-symptoms-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The cold made Aldar Kose's hands and feet hurt, and his nose turned blue. He shivered repeatedly due to the extreme cold. [cold-steppe]",
+    "chunks": [
+     "cold-steppe:2-9",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.056338028169014086,
+    "cr": 1.0,
+    "context_words": 639,
+    "latency_s": 0.56
+   },
+   {
+    "id": "money-amount-ru",
+    "lang": "ru",
+    "answerable": false,
+    "answer": "Не указано в доступных экстрактах. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 541,
+    "latency_s": 0.31
+   },
+   {
+    "id": "money-amount-en",
+    "lang": "en",
+    "answerable": false,
+    "answer": "Not stated in the available excerpts.",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 541,
+    "latency_s": 0.17
+   },
+   {
+    "id": "aldar-home-ru",
+    "lang": "ru",
+    "answerable": false,
+    "answer": "Не указано в доступных экстрактах.",
+    "chunks": [
+     "cold-steppe:2-9",
+     "ending:30-33",
+     "meeting:10-12",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 639,
+    "latency_s": 0.42
+   },
+   {
+    "id": "aldar-home-en",
+    "lang": "en",
+    "answerable": false,
+    "answer": "It is not stated in the available excerpts where Aldar Kose lived.",
+    "chunks": [
+     "cold-steppe:2-9",
+     "ending:30-33",
+     "meeting:10-12",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.0,
+    "cr": 0.0,
+    "context_words": 639,
+    "latency_s": 0.25
+   },
+   {
+    "id": "horse-agreement-ru",
+    "lang": "ru",
+    "answerable": true,
+    "answer": "Богач ответил, что даст коня, если Алдар Косе отдаст ему свой плащ. [trade]",
+    "chunks": [
+     "trade:21-29",
+     "ending:30-33",
+     "meeting:10-12",
+     "cold-steppe:2-9"
+    ],
+    "ac": 0.0,
+    "cp": 0.06420545746388442,
+    "cr": 1.0,
+    "context_words": 623,
+    "latency_s": 0.6
+   },
+   {
+    "id": "horse-agreement-en",
+    "lang": "en",
+    "answerable": true,
+    "answer": "The rich man agreed immediately, saying \"Yes, yes, of course!\" [trade]",
+    "chunks": [
+     "trade:21-29",
+     "meeting:10-12",
+     "ending:30-33",
+     "magic-coat:13-20"
+    ],
+    "ac": 1.0,
+    "cp": 0.07393715341959335,
+    "cr": 1.0,
+    "context_words": 541,
+    "latency_s": 0.32
+   }
+  ]
+ ]
+}
