@@ -121,3 +121,58 @@ The two English answers scored 0 differently from the Russian ones. Every error 
 * The measured weakness is **Context Precision: 0.072**. Only 7% of the words given to the 4B model are relevant, and the audit above shows that this noise is what causes the remaining errors. Smaller top-k does not fix it: at k=1, CP is only 0.19 while CR collapses to 0.67, because a scene is too coarse a unit.
 * **Target from now on: Context Precision +30% or more (≥ 0.094), while keeping CR ≥ 0.95, refusal accuracy = 1.0 and AC ≥ baseline.** Retrieval is deterministic, so the run-to-run spread of CP is 0. The +30% threshold is therefore entirely above the fluctuations. AC fluctuation (±0.017, up to ±0.039 on RU) is the reference for judging the guardrail.
 * This is a valuable metric for this system, not a convenient one. For a small local model, precise context is the main lever on answer reliability (§2.1), prompt size and latency. It is also the standard RAGAS-style retrieval metric. CR is held as a hard constraint so that CP cannot be "won" by returning less of what matters.
+
+## 3. Iteration 1: paragraph chunks with window expansion ("small-to-big")
+
+### 3.1 Choice and rationale
+
+The audit showed that the needed paragraph is always in the context, but buried in 4 scenes. A scene is too coarse a retrieval unit. Cutting top-k does not help: at k=1, CR drops to 0.67. The enhancement changes the **chunking granularity** and decouples *what is searched* from *what is given to the LLM*:
+
+* **Index paragraphs, not scenes** (32 chunks instead of 5). Each paragraph is embedded together with its scene title and the previous paragraph of the same scene. Short dialogue lines such as "'Yes, yes, of course!'" carry no topic on their own; the previous line gives them their speaker and subject.
+* **Search** top-k paragraphs by cosine similarity.
+* **Expand** each hit by ±`WINDOW` neighbouring paragraphs of the same scene, and merge overlapping or adjacent windows into one excerpt. This "sentence-window" retrieval restores local context, such as who is speaking, without returning the whole scene.
+* Generation model, prompt and temperature are **unchanged**, so any change in AC comes from retrieval alone.
+
+Code: `load_paragraphs` in `fairytale_rag/ingest.py`, `expand` in `fairytale_rag/search.py`, collection `aldar_kose_paragraphs`.
+
+### 3.2 Choosing window and k (retrieval only, 44 answerable items)
+
+| window | k | CP | CR | CR RU | CR EN |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 2 | 0.419 | 0.602 | 0.534 | 0.670 |
+| 0 | 8 | 0.155 | 0.786 | 0.693 | 0.879 |
+| 1 | 2 | 0.266 | 0.769 | 0.648 | 0.890 |
+| 1 | 4 | 0.183 | 0.847 | 0.735 | **0.958** |
+| **1** | **5** | **0.165** | **0.920** | 0.871 | 0.970 |
+| 1 | 8 | 0.118 | 0.936 | 0.871 | 1.000 |
+| 2 | 5 | 0.141 | 0.936 | 0.886 | 0.985 |
+
+A window of ±1 dominates: without it, CR stays below 0.8 because single paragraphs miss their neighbours. For English questions the CR ≥ 0.95 guardrail is reached already at k=4. **For Russian questions no setting reaches it,** even k=8 with window 2. Window 1, k=5 was taken as the best compromise.
+
+### 3.3 Results (3 runs × 50 questions)
+
+[`eval/results/iter1_paragraph_window.json`](eval/results/iter1_paragraph_window.json)
+
+| Metric | Baseline | Iteration 1 | Change |
+| --- | ---: | ---: | ---: |
+| **CP** (target) | 0.072 | **0.165** | **+129%** |
+| CR (guardrail ≥ 0.95) | 1.000 | 0.920 ❌ | −8% |
+| CR RU / EN | 1.000 / 1.000 | 0.871 / 0.970 | |
+| AC (guardrail ≥ baseline) | 0.856 ± 0.017 | 0.880 ± 0.021 | +2.8% (within noise) |
+| AC RU / EN | 0.811 / 0.900 | 0.833 / 0.927 | |
+| False "not stated" (of 44) | 3 | 2 | |
+| Refusal accuracy | 1.000 | 1.000 | |
+| Context size, words | 623 | 250 | −60% |
+| Latency, s | 0.56 | 0.51 | −10% |
+
+Audit of the remaining errors:
+
+* `horse-saying-en` was fixed: the saying is now retrieved as a 4-paragraph window, and the model quotes it.
+* `rich-shivering-en` still answers "not stated" although paragraph 12 is in the context. This is a generation error, not a retrieval error.
+* New errors appear only where **CR < 1**, and all of them are Russian: `horse-saying-ru` and `first-refusal-ru` retrieved the wrong paragraphs. With scene chunks, these questions were "saved" by receiving almost the whole book.
+
+### 3.4 Milestone conclusion
+
+* The target metric has been reached: CP **+129%**, far above the +30% threshold, with zero run-to-run spread for a deterministic retriever. AC did not drop, and context is 2.5× smaller.
+* **The iteration is not accepted,** however, because the CR guardrail failed (0.92 < 0.95). The failure is localised: English CR is 0.97, Russian 0.87. A finer unit makes retrieval depend on how precisely the query matches the paragraph, and Russian→English matching with a 0.6B embedding model is the weak link. This was already suspected in §1.4.
+* Next attempt: fix the query side. Increasing k cannot help: at k=8, CR RU is still 0.87. A better embedding model would mean replacing the system's model and re-tuning. Instead, the question is **rewritten into an English search query** before retrieval, which turns the RU case into the EN case, where CR is already 0.97.

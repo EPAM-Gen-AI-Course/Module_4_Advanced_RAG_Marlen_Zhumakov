@@ -122,7 +122,7 @@ def main() -> None:
             cp, cr = context_scores(chunks, item["gold_paragraphs"], sizes) if item["answerable"] else (0.0, 0.0)
             rows.append({
                 "id": item["id"], "lang": item["lang"], "answerable": item["answerable"], "answer": answer,
-                "chunks": [f"{c.get('id')}:{c['paragraph_start']}-{c['paragraph_end']}" for c in chunks],
+                "chunks": [c["id"] if ":" in c["id"] else f"{c['id']}:{c['paragraph_start']}-{c['paragraph_end']}" for c in chunks],
                 "ac": answer_score(item, answer), "cp": cp, "cr": cr,
                 "context_words": sum(words(c["text"]) for c in chunks), "latency_s": round(latency, 2),
             })

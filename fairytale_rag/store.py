@@ -4,14 +4,14 @@ from uuid import NAMESPACE_URL, uuid5
 
 import httpx
 
-SEARCH_LIMIT = 4
+SEARCH_LIMIT = 5
 
 
 class SceneStore:
     def __init__(self, http: httpx.Client):
         self.http = http
         base_url = os.getenv("QDRANT_URL", "http://127.0.0.1:6333").rstrip("/")
-        self.collection = os.getenv("QDRANT_COLLECTION", "aldar_kose")
+        self.collection = os.getenv("QDRANT_COLLECTION", "aldar_kose_paragraphs")
         self.url = f"{base_url}/collections/{quote(self.collection, safe='')}"
 
     def request(self, method: str, path: str, **kwargs) -> dict:
