@@ -226,3 +226,16 @@ Russian CR at k=5 went from 0.871 to 0.985 and now matches English. k=5 is the s
 | Latency RU / EN, s | 0.65 / 0.43 | 0.59 / 0.47 | 0.79 / 0.40 | |
 
 Remaining errors (7 of 50 items): `money-offer` RU/EN, where the answer says "no" but omits that Aldar asked for the horse instead. `rich-shivering-en` gives a false "not stated" with the paragraph in context. In `aldar-desire-ru` the model garbles "fox fur coat" into a non-word. `pretend-behaviour-ru` does not name the fanning. `shelter-and-horse-ru` (3 gold paragraphs in 2 scenes, CR 0.67) misses the *rich man's* horse. Only the last one is a retrieval miss; the rest are generation errors of the 4B model.
+
+## 5. Conclusions
+
+* **Target metric: Context Precision 0.072 → 0.170, +136%,** against a +30% threshold. Retrieval is deterministic (zero spread over runs), so the gain is not noise.
+* The gain does not come from returning less of what matters: **Context Recall stays at 0.977**, above the 0.95 guardrail, and **refusal accuracy on unanswerable questions stays at 1.0**.
+* **The end-user metric improved as well:** AC went from 0.856 ± 0.017 to 0.918 ± 0.003. That is +7.2%, larger than 3 σ of the baseline fluctuation, with errors down 43%. The answers also became more stable across runs: the spread fell from ±0.017 to ±0.003. Russian questions gained most (0.811 → 0.896).
+* The prompt shrank from 623 to 232 words. Median latency is unchanged (+0.03 s). The translation call adds about 0.2 s to Russian questions, and the shorter prompt saves time on English ones.
+* **What worked and why:**
+  * The two techniques address two different, measured causes. Small-to-big chunking removes the *noise*. Query translation removes the *cross-lingual mismatch* that finer chunks exposed.
+  * Neither one alone meets all criteria. Iteration 1 gained precision but broke recall.
+* **Next steps**, if more is needed:
+  * a reranker over the top-5 windows, for example an LLM or a `Qwen3-Reranker` cross-encoder, could drop irrelevant windows dynamically. At k=2, CP is already 0.30, but CR there is 0.875;
+  * the remaining AC errors are generation errors with the right paragraph in the context. They call for a prompt change (answer all parts of the question, avoid "not stated" when a matching sentence exists) or a larger chat model, not further retrieval work.

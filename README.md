@@ -14,9 +14,9 @@ Each line in `Data/scenes.jsonl` contains one scene with `id`, `title`, `source`
 
 ## Architecture
 
-1. `fairytale_rag.ingest` sends the scene titles and text to `Qwen3-Embedding-0.6B` through LM Studio. It stores the vectors, text, and metadata in the Qdrant collection `aldar_kose`. Running ingestion again updates records with the same IDs.
-2. `fairytale_rag.search` sends the question to the same embedding model. Qdrant selects up to four scenes with the highest cosine similarity. The command displays their IDs, similarity scores, and paragraph ranges in the Word document.
-3. `fairytale_rag.rag` sends the original question and retrieved scenes to `Qwen3-4B-Instruct-2507`. It adds Russian translations for “fox fur coat” and “swift horse” when those phrases appear in the retrieved passages. The desktop app shows the answer, scene IDs, and Word paragraph ranges. The assistant says when the passages provide too little information to answer.
+1. `fairytale_rag.ingest` splits the scenes into their 32 paragraphs and sends each one, with its scene title and the previous paragraph, to `Qwen3-Embedding-0.6B` through LM Studio. It stores the vectors, text, and metadata in the Qdrant collection `aldar_kose_paragraphs`. Running ingestion again updates records with the same IDs.
+2. `fairytale_rag.search` translates a Russian question into English with the chat model and embeds it. Qdrant selects the five most similar paragraphs. Each hit is widened by one neighbouring paragraph of the same scene, and overlapping windows are merged. The command displays excerpt IDs, similarity scores, and paragraph ranges in the Word document.
+3. `fairytale_rag.rag` sends the original question and retrieved excerpts to `Qwen3-4B-Instruct-2507`. It adds Russian translations for “fox fur coat” and “swift horse” when those phrases appear in the retrieved passages. The desktop app shows the answer, scene IDs, and Word paragraph ranges. The assistant says when the passages provide too little information to answer.
 
 The project requires Python, LM Studio with both models, and a local Qdrant instance, which you can start with Docker Compose. The dataset covers the plot of this version of the folktale. Aldar Kose’s biography, the origins of the folktale, and other versions fall outside its scope.
 
@@ -29,10 +29,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Load the downloaded embedding model and start the LM Studio server on `127.0.0.1:1234`.
+Load the downloaded embedding and chat models and start the LM Studio server on `127.0.0.1:1234`.
 
 ```powershell
 lms load text-embedding-qwen3-embedding-0.6b --context-length 1024 --identifier aldar-embed
+lms load qwen/qwen3-4b-2507 --context-length 4096 --identifier aldar-chat
 lms server start --bind 127.0.0.1 --port 1234
 ```
 
@@ -54,7 +55,18 @@ lms load qwen/qwen3-4b-2507 --context-length 4096 --identifier aldar-chat
 
 Enter a question and click **Ответить** (Answer). Select a scene in the right pane to read the original passage. If the model cites a scene in its answer, the app opens that scene automatically.
 
-## Evaluation
+## Advanced RAG evaluation
+
+The improvement process, its metrics and all measurements are in [REPORT.md](REPORT.md). Context Precision went from 0.072 to 0.170 (+136%) with Context Recall at 0.977, and Answer Correctness went from 0.856 to 0.918. To reproduce a measurement on 50 Russian and English questions, run:
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.run_eval my-run
+```
+
+## Evaluation in the RAG module
+
+The results below describe the scene-level system before the Advanced RAG changes.
+
 
 In the baseline run, Qwen3-4B-Instruct-2507 received eight questions without access to the story text. Each question was sent in a separate request. The results include all responses, the system prompt, and the generation settings. [Baseline results](eval/baseline.json)
 
