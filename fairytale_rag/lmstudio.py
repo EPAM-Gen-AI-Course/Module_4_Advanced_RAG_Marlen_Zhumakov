@@ -28,12 +28,12 @@ class LMStudioClient:
         except ValueError as error:
             raise RuntimeError("LM Studio вернул ответ в неверном формате.") from error
 
-    def complete(self, messages: list[dict[str, str]]) -> str:
+    def complete(self, messages: list[dict[str, str]], temperature: float = 0.2, max_tokens: int = 350) -> str:
         model = os.getenv("LM_STUDIO_CHAT_MODEL", "aldar-chat")
         result = self.post(
             "chat/completions",
             model,
-            {"messages": messages, "temperature": 0.2, "max_tokens": 350, "stream": False},
+            {"messages": messages, "temperature": temperature, "max_tokens": max_tokens, "stream": False},
         )
         try:
             content = result["choices"][0]["message"]["content"]

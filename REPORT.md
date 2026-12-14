@@ -113,7 +113,7 @@ Of 50 items, 11 were not fully correct in at least one run. After the audit, all
 | `horse-agreement-ru` | Invented a condition ("if Aldar sells him the coat") | Mixing dialogue lines from the 9-paragraph `trade` scene |
 | `first-refusal-en`, `pretend-behaviour-ru`, `shelter-and-horse-ru`, `aldar-role-ru`, `aldar-desire-ru`, `winter-ru` | Partial answers: missing reason, garbled term, unstable across runs | Unstable generation |
 
-The two English answers scored 0 differently from the Russian ones. Every error happened with **CR = 1.0**: the needed paragraph was always in the prompt. The retriever never "misses". It drowns the answer in four whole scenes.
+Every error happened with **CR = 1.0**: the needed paragraph was always in the prompt. The retriever never "misses". It drowns the answer in four whole scenes.
 
 ### 2.2 Milestone conclusion: change of target metric
 
@@ -176,3 +176,53 @@ Audit of the remaining errors:
 * The target metric has been reached: CP **+129%**, far above the +30% threshold, with zero run-to-run spread for a deterministic retriever. AC did not drop, and context is 2.5× smaller.
 * **The iteration is not accepted,** however, because the CR guardrail failed (0.92 < 0.95). The failure is localised: English CR is 0.97, Russian 0.87. A finer unit makes retrieval depend on how precisely the query matches the paragraph, and Russian→English matching with a 0.6B embedding model is the weak link. This was already suspected in §1.4.
 * Next attempt: fix the query side. Increasing k cannot help: at k=8, CR RU is still 0.87. A better embedding model would mean replacing the system's model and re-tuning. Instead, the question is **rewritten into an English search query** before retrieval, which turns the RU case into the EN case, where CR is already 0.97.
+
+## 4. Iteration 2: translating the query before retrieval (query rewriting)
+
+### 4.1 Choice and rationale
+
+Iteration 1 localised the remaining retrieval failures to one condition: **Russian question → English paragraph**. Of the possible fixes:
+
+* *larger k / window*: measured in §3.2, it saturates at CR RU 0.87–0.89 and gives back the precision gained;
+* *multilingual or larger embedding model*: replaces the system's model, requires re-indexing and re-tuning, and the GPU is already shared with the chat model;
+* *query rewriting*: one short call to the already loaded chat model turns a RU query into the EN query that already works (CR EN 0.97). **Chosen.**
+
+`search_query` in `fairytale_rag/search.py` detects Cyrillic. It asks `Qwen3-4B` (temperature 0, ≤ 80 tokens) to translate the question into the English phrasing of the story and embeds the translation. English questions skip the call. The **original** question is still sent to the generator, so the answer stays in the user's language. Example: «Какую поговорку о плохом коне сказал себе Алдар-Косе?» → "What saying about a bad horse did Aldar Kose tell himself?". 1 of 25 translations was imperfect ("Was there warmth in the fox coat of Aldar Kose?" instead of *the rich man's* coat).
+
+### 4.2 Bugs found during the audit and fixed before the final run
+
+* **Window merging:** a hit could bridge two windows that were already stored separately, so overlapping excerpts were sent twice (`magic-coat:14-20` and `magic-coat:15-17`). `expand` now collects covered paragraphs and cuts them into contiguous runs. A built-in assertion checks merging and scene borders. CP effect: 0.169 → 0.170.
+* **Scorer:** the `final-saying` facts were order-dependent ("ешь… еда" was rejected). They were rewritten with look-aheads, and all stored runs were re-scored. Baseline and iteration 1 values did not change.
+
+### 4.3 Retrieval sweep with translation (window 1)
+
+| k | CP | CR | CR RU | CR EN |
+| ---: | ---: | ---: | ---: | ---: |
+| 3 | 0.239 | 0.920 | 0.905 | 0.936 |
+| 4 | 0.192 | 0.938 | 0.917 | 0.958 |
+| **5** | **0.170** | **0.977** | **0.985** | 0.970 |
+| 6 | 0.148 | 0.985 | 0.985 | 0.985 |
+| 8 | 0.122 | 0.992 | 0.985 | 1.000 |
+
+Russian CR at k=5 went from 0.871 to 0.985 and now matches English. k=5 is the smallest k that meets the CR ≥ 0.95 guardrail.
+
+### 4.4 Results (3 runs × 50 questions)
+
+[`eval/results/iter2_query_translation.json`](eval/results/iter2_query_translation.json)
+
+| Metric | Baseline | Iteration 1 | **Iteration 2** | Change vs baseline |
+| --- | ---: | ---: | ---: | ---: |
+| **CP** (target) | 0.072 | 0.165 | **0.170** | **+136%** ✅ |
+| CP RU / EN | 0.072 / 0.073 | 0.165 / 0.165 | 0.174 / 0.166 | |
+| CR (guardrail ≥ 0.95) | 1.000 | 0.920 ❌ | **0.977** ✅ | −2.3% |
+| CR RU / EN | 1.000 / 1.000 | 0.871 / 0.970 | 0.985 / 0.970 | |
+| AC (guardrail ≥ baseline) | 0.856 ± 0.017 | 0.880 ± 0.021 | **0.918 ± 0.003** ✅ | +7.2% |
+| AC RU / EN | 0.811 / 0.900 | 0.833 / 0.927 | 0.896 / 0.940 | |
+| AC error rate (1 − AC) | 0.144 | 0.120 | 0.082 | −43% |
+| False "not stated" (of 44) | 3 | 2 | 1 | |
+| Refusal accuracy | 1.000 | 1.000 | 1.000 ✅ | |
+| Context size, words (median) | 623 | 250 | 232 | −63% |
+| Latency, s (median) | 0.56 | 0.51 | 0.59 | +4% |
+| Latency RU / EN, s | 0.65 / 0.43 | 0.59 / 0.47 | 0.79 / 0.40 | |
+
+Remaining errors (7 of 50 items): `money-offer` RU/EN, where the answer says "no" but omits that Aldar asked for the horse instead. `rich-shivering-en` gives a false "not stated" with the paragraph in context. In `aldar-desire-ru` the model garbles "fox fur coat" into a non-word. `pretend-behaviour-ru` does not name the fanning. `shelter-and-horse-ru` (3 gold paragraphs in 2 scenes, CR 0.67) misses the *rich man's* horse. Only the last one is a retrieval miss; the rest are generation errors of the 4B model.
